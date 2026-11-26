@@ -1,5 +1,5 @@
 from pathlib import Path
-
+import os
 import numpy as np
 import torch
 from sklearn.metrics import balanced_accuracy_score, f1_score
@@ -8,7 +8,8 @@ from torch.utils.data import DataLoader, TensorDataset
 
 
 # Fixed settings for our first training experiment.
-SEED = 42
+# Allow each experiment to choose its own random seed.
+SEED = int(os.environ.get("CNN_SEED", "42"))
 EPOCHS = 20
 BATCH_SIZE = 32
 LEARNING_RATE = 0.001
@@ -100,7 +101,8 @@ def main():
     )
 
     best_f1 = -1.0
-    checkpoint = Path("results/models/bearing_cnn.pt")
+    # Keep a separate trained model for each experimental run.
+    checkpoint = Path(f"results/models/bearing_cnn_seed{SEED}.pt")
     checkpoint.parent.mkdir(parents=True, exist_ok=True)
 
     for epoch in range(EPOCHS):

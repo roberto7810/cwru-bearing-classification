@@ -4,7 +4,8 @@ from sklearn.metrics import balanced_accuracy_score, f1_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
-
+from pathlib import Path
+import joblib
 
 def extract_features(windows):
     """
@@ -43,7 +44,14 @@ def main():
     )
 
     model.fit(X_train_fft, y_train)
+    # Save the trained SVM so we can evaluate it later
+# without having to train it again.
+    output = Path("results/models/bearing_svm.joblib")
+    output.parent.mkdir(parents=True, exist_ok=True)
 
+    joblib.dump(model, output)
+
+    print(f"Saved SVM: {output}")
     # Predict bearing conditions using validation recordings.
     predictions = model.predict(X_val_fft)
 
