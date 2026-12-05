@@ -15,4 +15,20 @@ results/
 
 # Local editor files
 .ipynb_checkpoints/
-
+# LaTeX auxiliary/build files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+*.run.xml
+*.bcf
