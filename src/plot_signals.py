@@ -3,11 +3,11 @@ import matplotlib.pyplot as plt
 from scipy.io import loadmat
 from pathlib import Path
 
+# Both recordings belong to the 48 kHz dataset used in the experiment.
 recordings = [
     ("Healthy", "97.mat", "X097_DE_time", 48000),
-    ("Inner Race Fault", "105.mat", "X105_DE_time", 12000),
+    ("Inner Race Fault", "109.mat", "X109_DE_time", 48000),
 ]
-
 duration = 0.1  # 100 milliseconds
 
 fig, axes = plt.subplots(2, 1, figsize=(11, 6), sharex=True, sharey=True)
